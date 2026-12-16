@@ -5,14 +5,15 @@ ERPNext Data Initializer - MultiAgent Platform v6
 Usage: python erp_init.py
 """
 
+import os
 import requests
 import random
 from datetime import datetime, timedelta
 from typing import Optional
 
-ERP_URL    = "http://localhost:8080"
-API_KEY    = "9e7cabe3b04bb2b"
-API_SECRET = "889e8f68d894307"
+ERP_URL    = os.getenv("ERPUIUX_URL", "http://localhost:8080")
+API_KEY    = os.getenv("ERPUIUX_API_KEY", "")
+API_SECRET = os.getenv("ERPUIUX_SECRET", "")
 
 HEADERS = {
     "Authorization": "token {}:{}".format(API_KEY, API_SECRET),
