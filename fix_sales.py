@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Check and fix sales data in ERPNext"""
+import os
 import requests
 import json
 import random
 from datetime import datetime, timedelta
 
-ERP_URL = "http://localhost:8080"
-HEADERS = {"Authorization": "token 9e7cabe3b04bb2b:889e8f68d894307"}
+ERP_URL = os.getenv("ERPUIUX_URL", "http://localhost:8080")
+HEADERS = {"Authorization": "token {}:{}".format(
+    os.getenv("ERPUIUX_API_KEY", ""), os.getenv("ERPUIUX_SECRET", ""))}
 
 PRODUCTS = [
     "ADD-001","EMB-001","EMB-002","FAR-001","FAR-002","GAT-001",
