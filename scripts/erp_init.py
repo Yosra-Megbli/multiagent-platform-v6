@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ERPNext Data Initializer - MultiAgent Platform v6
-Usage: python erp_init.py
+Usage: python scripts/erp_init.py
 """
 
 import os
